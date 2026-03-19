@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Heretic's Timeline | زمن الكافر بالطب التقليدي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tobacco: #5d4e37;
+            --coffee: #6f4e37;
+            --almond: #d4a574;
+            --atarax: #3498db;
+            --nalgesic: #9b59b6;
+            --doctor: #e74c3c;
+            --cleric: #c0392b;
+            --nightmare: #2c3e50;
+            --freedom: #27ae60;
+            --comic-bg: #f4f1de;
+            --panel-border: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: var(--comic-bg);
+            color: var(--panel-border);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(111, 78, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(155, 89, 182, 0.1) 0%, transparent 50%);
+        }
+
+        /* Comic Book Header */
+        .comic-header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 50%, #8e44ad 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 8px solid var(--panel-border);
+        }
+
+        .comic-header::before {
+            content: '💥';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.2;
+            top: -20px;
+            left: 10%;
+            animation: pulse 2s infinite;
+        }
+
+        .comic-header::after {
+            content: '⚡';
+            position: absolute;
+            font-size: 6rem;
+            opacity: 0.2;
+            bottom: -10px;
+            right: 15%;
+            animation: pulse 2s infinite 0.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(10deg); }
+        }
+
+        h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 4rem;
+            letter-spacing: 3px;
+            text-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+            margin-bottom: 0.5rem;
+            transform: rotate(-2deg);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: yellow;
+            color: black;
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            transform: rotate(2deg);
+            border: 3px solid black;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+        }
+
+        /* Timeline Container */
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: repeating-linear-gradient(
+                to bottom,
+                var(--panel-border) 0px,
+                var(--panel-border) 20px,
+                transparent 20px,
+                transparent 40px
+            );
+            transform: translateX(-50%);
+        }
+
+        /* Comic Panels */
+        .comic-panel {
+            background: white;
+            border: 4px solid var(--panel-border);
+            border-radius: 15px;
+            margin: 3rem 0;
+            position: relative;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .comic-panel:hover {
+            transform: translateY(-5px) rotate(1deg);
+            box-shadow: 12px 12px 0px rgba(0,0,0,0.3);
+        }
+
+        .comic-panel::before {
+            content: attr(data-year);
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--panel-border);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            border: 3px solid white;
+            box-shadow: 0 4px 0px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .panel-content {
+            padding: 2.5rem 2rem 2rem;
+            position: relative;
+        }
+
+        .panel-icon {
+            font-size: 4rem;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            opacity: 0.2;
+            transform: rotate(15deg);
+        }
+
+        .panel-title {
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--panel-border);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .panel-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .comic-bubble {
+            background: #fff;
+            border: 3px solid black;
+            border-radius: 50%;
+            padding: 1.5rem;
+            position: relative;
+            margin: 1rem 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+        }
+
+        .comic-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 30px;
+            width: 0;
+            height: 0;
+            border: 20px solid transparent;
+            border-top-color: black;
+            border-bottom: 0;
+            border-left: 0;
+            margin-left: -10px;
+            margin-bottom: -3px;
+        }
+
+        .comic-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 30px;
+            width: 0;
+            height: 0;
+            border: 20px solid transparent;
+            border-top-color: white;
+            border-bottom: 0;
+            border-left: 0;
+            margin-left: -10px;
+            z-index: 1;
+        }
+
+        /* Special Effects */
+        .kaboom {
+            background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);
+            color: white;
+            transform: rotate(-1deg);
+        }
+
+        .kaboom .panel-title {
+            color: white;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+        }
+
+        .nightmare {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #ecf0f1;
+            transform: rotate(1deg);
+        }
+
+        .nightmare .panel-title {
+            color: #e74c3c;
+        }
+
+        .miracle {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            transform: rotate(-1deg);
+        }
+
+        .miracle .panel-title {
+            color: white;
+        }
+
+        .inquisition {
+            background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%);
+            color: white;
+            transform: rotate(1deg);
+            border: 4px dashed #f1c40f;
+        }
+
+        .inquisition .panel-title {
+            color: #f1c40f;
+        }
+
+        /* Doctor Characters */
+        .doctor-silhouette {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .cleric-hat {
+            display: inline-block;
+            animation: shake 0.5s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        /* Side Notes */
+        .side-note {
+            position: absolute;
+            background: yellow;
+            padding: 0.5rem 1rem;
+            border: 2px solid black;
+            transform: rotate(-5deg);
+            font-size: 0.9rem;
+            font-weight: bold;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+            z-index: 5;
+        }
+
+        .side-note.left {
+            left: -20px;
+            top: 50%;
+        }
+
+        .side-note.right {
+            right: -20px;
+            top: 30%;
+        }
+
+        /* The Cleric Doctors Section */
+        .cleric-army {
+            background: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cleric-army::before {
+            content: '⛪';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .cleric-title {
+            font-family: 'Bangers', cursive;
+            font-size: 3rem;
+            color: #e74c3c;
+            text-shadow: 3px 3px 0px rgba(255,255,255,0.2);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cleric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 2rem auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cleric-card {
+            background: rgba(255,255,255,0.1);
+            border: 3px solid #e74c3c;
+            border-radius: 15px;
+            padding: 1.5rem;
+            transform: rotate(var(--rotation));
+            transition: all 0.3s ease;
+        }
+
+        .cleric-card:hover {
+            transform: rotate(0deg) scale(1.05);
+            background: rgba(231, 76, 60, 0.2);
+        }
+
+        .cleric-card:nth-child(1) { --rotation: -2deg; }
+        .cleric-card:nth-child(2) { --rotation: 1deg; }
+        .cleric-card:nth-child(3) { --rotation: -1deg; }
+        .cleric-card:nth-child(4) { --rotation: 2deg; }
+
+        .cleric-emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .cleric-quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            border-left: 3px solid #e74c3c;
+            padding-left: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Victory Section */
+        .victory {
+            background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 8px solid var(--panel-border);
+            position: relative;
+        }
+
+        .victory::before {
+            content: '🏆';
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.2;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .victory h2 {
+            font-family: 'Bangers', cursive;
+            font-size: 3.5rem;
+            color: var(--panel-border);
+            text-shadow: 3px 3px 0px rgba(255,255,255,0.5);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .victory-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 3rem auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-box {
+            background: white;
+            border: 4px solid var(--panel-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 6px 6px 0px rgba(0,0,0,0.2);
+            transform: rotate(var(--rot));
+        }
+
+        .stat-box:nth-child(1) { --rot: -2deg; }
+        .stat-box:nth-child(2) { --rot: 1deg; }
+        .stat-box:nth-child(3) { --rot: -1deg; }
+
+        .stat-number {
+            font-family: 'Bangers', cursive;
+            font-size: 3rem;
+            color: var(--cleric);
+        }
+
+        .stat-label {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        .comic-footer {
+            background: var(--panel-border);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            font-size: 1.2rem;
+        }
+
+        .heretic-badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            transform: rotate(-3deg);
+            border: 4px solid white;
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .timeline-container::before { left: 20px; }
+            .comic-panel { margin-left: 40px; }
+            .side-note { display: none; }
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(var(--rotation, 0deg)); }
+            50% { transform: translateY(-10px) rotate(var(--rotation, 0deg)); }
+        }
+
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Sound Effects */
+        .sfx {
+            position: absolute;
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            color: #e74c3c;
+            text-shadow: 2px 2px 0px white;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Comic Header -->
+    <header class="comic-header">
+        <h1>THE HERETIC'S TIMELINE</h1>
+        <div class="subtitle">How I Survived 10+ Doctors & Became a Medical Outlaw</div>
+        <p style="margin-top: 1rem; font-size: 1.2rem; opacity: 0.9;">
+            * Based on a true story of stubbornness, self-experimentation, and being right when everyone else was reading from the same textbook *
+        </p>
+    </header>
+
+    <!-- Timeline -->
+    <div class="timeline-container">
+
+        <!-- 2005 -->
+        <div class="comic-panel" data-year="2005" style="--panel-color: var(--tobacco);">
+            <div class="panel-icon">🚬</div>
+            <div class="panel-content">
+                <h3 class="panel-title">The Tobacco Years</h3>
+                <p class="panel-text">
+                    Started heavy tobacco consumption. Also began the sacred ritual of 
+                    <strong>almonds + caffeine</strong>. Little did I know this was planting the seeds of heresy.
+                </p>
+                <div class="comic-bubble">
+                    "Just enjoying life, Doc! Nothing to see here!"
+                </div>
+                <span class="side-note left">Pre-heretic era</span>
+            </div>
+        </div>
+
+        <!-- 2011 -->
+        <div class="comic-panel kaboom" data-year="2011">
+            <div class="panel-icon">💊</div>
+            <div class="panel-content">
+                <h3 class="panel-title">The Discovery</h3>
+                <p class="panel-text">
+                    Started <strong>ATARAX</strong>, then switched to <strong>NALGESIC</strong>. 
+                    Suddenly: <span style="background: yellow; padding: 0 5px;">NO MORE ATTACKS.</span> 
+                    No bad nights. Just... silence. Sweet, breathable silence.
+                </p>
+                <div class="comic-bubble" style="background: #2ecc71; color: white; border-color: #27ae60;">
+                    "Wait... I'm not suffocating anymore? Is this legal?"
+                </div>
+                <div class="sfx" style="top: 20px; right: 20px;">POW!</div>
+            </div>
+        </div>
+
+        <!-- 2011-2018 -->
+        <div class="comic-panel miracle" data-year="2011-2018">
+            <div class="panel-icon">😴</div>
+            <div class="panel-content">
+                <h3 class="panel-title">The Golden Age</h3>
+                <p class="panel-text">
+                    <strong>7 years</strong> of perfect sleep. No attacks. No ER visits. 
+                    Just me, my almonds, my coffee, and my "evil" Nalgesic. 
+                    Living like a normal human being.
+                </p>
+                <div style="background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                    <strong>Meanwhile:</strong> Doctors still think I'm making this up or "just lucky"
+                </div>
+            </div>
+        </div>
+
+        <!-- 2018 -->
+        <div class="comic-panel nightmare" data-year="2018">
+            <div class="panel-icon">📋</div>
+            <div class="panel-content">
+                <h3 class="panel-title">The Diagnosis (Finally!)</h3>
+                <p class="panel-text">
+                    Properly diagnosed with asthma. <br>
+                    <span style="color: #e74c3c;">BUT WAIT!</span> 
+                    Also falsely diagnosed with <strong>"Mood-Swing Disorder"</strong> because I dared to question why Nalgesic worked when their textbooks said it shouldn't.
+                </p>
+                <div class="comic-bubble" style="background: #34495e; color: #ecf0f1;">
+                    "You can't be healthy AND use NSAIDs. That's IMPOSSIBLE. You must be bipolar."
+                </div>
+                <span class="side-note right" style="background: #e74c3c; color: white;">Logic: 0/10</span>
+            </div>
+        </div>
+
+        <!-- The Inquisition -->
+        <div class="comic-panel inquisition" data-year="2018-2024">
+            <div class="panel-icon">👨‍⚕️</div>
+            <div class="panel-content">
+                <h3 class="panel-title">The Cleric Doctors Arrive</h3>
+                <p class="panel-text">
+                    Entered social circles with <strong>10+ doctors</strong>. 
+                    Instead of curiosity: <span style="color: #f1c40f;">WAR.</span>
+                </p>
+                <ul style="list-style: none; margin: 1rem 0;">
+                    <li>🚫 Fighting me</li>
+                    <li>🚫 Arguing with me</li>
+                    <li>🚫 Branding me "unethical"</li>
+                    <li>🚫 Enforcing the textbook</li>
+                    <li>✅ Helping me: ZERO</li>
+                </ul>
+                <div class="comic-bubble" style="background: #f1c40f; color: black;">
+                    "How DARE you experiment on yourself! Only WE are allowed to do that with peer review!"
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- The Cleric Army Section -->
+    <section class="cleric-army">
+        <h2 class="cleric-title">THE CLERIC DOCTORS <span class="cleric-hat">⛪</span></h2>
+        <p style="font-size: 1.3rem; margin-bottom: 2rem; opacity: 0.9;">
+            "We don't care that you've been symptom-free for 7 years. The textbook says you're wrong."
+        </p>
+        
+        <div class="cleric-grid">
+            <div class="cleric-card">
+                <div class="cleric-emoji">👨‍⚕️</div>
+                <h3>The Gatekeeper</h3>
+                <div class="cleric-quote">
+                    "NSAIDs are contraindicated. Period. I don't care about your 'experience'."
+                </div>
+            </div>
+            
+            <div class="cleric-card">
+                <div class="cleric-emoji">📚</div>
+                <h3>The Textbook Zealot</h3>
+                <div class="cleric-quote">
+                    "Page 247 clearly states you should be dead by now. Are you sure you're alive?"
+                </div>
+            </div>
+            
+            <div class="cleric-card">
+                <div class="cleric-emoji">🧠</div>
+                <h3>The Psychologizer</h3>
+                <div class="cleric-quote">
+                    "You think almonds help? Classic hypochondria. Here's a psychiatrist."
+                </div>
+            </div>
+            
+            <div class="cleric-card">
+                <div class="cleric-emoji">⚖️</div>
+                <h3>The Ethics Police</h3>
+                <div class="cleric-quote">
+                    "Self-experimentation is unethical! Now take this drug we barely tested."
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem; font-size: 1.5rem; color: #f1c40f; font-weight: bold;">
+            "DOCTORS became CLERGICS and wanted to ENFORCE the textbook"
+        </div>
+    </section>
+
+    <!-- The Truth Section -->
+    <div class="timeline-container">
+        <div class="comic-panel" data-year="TRUTH" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white;">
+            <div class="panel-icon">💡</div>
+            <div class="panel-content">
+                <h3 class="panel-title" style="color: white;">What Actually Happened</h3>
+                <p class="panel-text">
+                    I wasn't "experimenting with drugs." I was managing <strong>chronic joint inflammation</strong> 
+                    (especially thoracic) that made daily life hell. The "mood swings" were 
+                    <span style="background: rgba(255,255,255,0.3); padding: 0 5px;">PAIN.</span>
+                </p>
+                <div style="background: rgba(255,255,255,0.2); padding: 1.5rem; border-radius: 15px; margin-top: 1rem;">
+                    <strong>The Real Timeline:</strong><br>
+                    2005: Self-medicating with caffeine + almonds (worked)<br>
+                    2011: Added Nalgesic (worked better)<br>
+                    2011-2018: <strong>0 attacks, 0 bad nights</strong><br>
+                    2018: Diagnosed + gaslit<br>
+                    2018-2024: Fighting medical dogma
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Victory Section -->
+    <section class="victory">
+        <h2>THE HERETIC STANDS VINDICATED</h2>
+        <p style="font-size: 1.3rem; max-width: 600px; margin: 0 auto;">
+            13 years of self-management. 7 years of perfect control. 
+            Still breathing while the clerics preach from their textbooks.
+        </p>
+
+        <div class="victory-stats">
+            <div class="stat-box float-anim">
+                <div class="stat-number">13</div>
+                <div class="stat-label">Years Self-Managing</div>
+            </div>
+            <div class="stat-box float-anim" style="animation-delay: 0.2s;">
+                <div class="stat-number">7</div>
+                <div class="stat-label">Attack-Free Years</div>
+            </div>
+            <div class="stat-box float-anim" style="animation-delay: 0.4s;">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Doctors Fought</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem; background: white; display: inline-block; padding: 2rem; border-radius: 20px; border: 4px solid black; transform: rotate(-2deg); box-shadow: 8px 8px 0px rgba(0,0,0,0.2);">
+            <p style="font-size: 1.3rem; font-weight: bold; margin-bottom: 1rem;">
+                "The patient is I."
+            </p>
+            <p style="font-size: 1.1rem; color: #666;">
+                And I'm still here. Still breathing. Still right.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="comic-footer">
+        <p style="font-size: 1.3rem; margin-bottom: 1rem;">
+            * This comic is dedicated to every patient who was told "that's impossible" 
+            while standing there, living proof that it wasn't. *
+        </p>
+        <div class="heretic-badge">
+            CERTIFIED MEDICAL HERETIC
+        </div>
+        <p style="margin-top: 2rem; opacity: 0.7;">
+            Not approved by the Textbook Orthodoxy | Results may vary | Side effects include being right
+        </p>
+    </footer>
+
+    <script>
+        // Add floating animation to panels on scroll
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0) rotate(var(--rotation, 0deg))';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.comic-panel, .cleric-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+            observer.observe(el);
+        });
+
+        // Random rotation for comic effect
+        document.querySelectorAll('.comic-panel').forEach((panel, index) => {
+            const rotations = [-1, 1, -0.5, 0.5, -1.5, 1.5];
+            panel.style.setProperty('--rotation', rotations[index % rotations.length] + 'deg');
+        });
+
+        // Add click effects to cleric cards
+        document.querySelectorAll('.cleric-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'rotate(var(--rotation)) scale(1.05)';
+                }, 100);
+            });
+        });
+    </script>
+
+</body>
+</html>

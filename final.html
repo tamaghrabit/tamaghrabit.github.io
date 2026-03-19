@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Heretic's Dossier: A Case Study in Textbook Defiance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Bangers&family=Comic+Neue:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #2d5a87;
+            --accent: #e74c3c;
+            --caffeine: #6f4e37;
+            --magnesium: #27ae60;
+            --metamizole: #8e44ad;
+            --exercise: #f39c12;
+            --tobacco: #5d4e37;
+            --nightmare: #2c3e50;
+            --cleric: #c0392b;
+            --bg-light: #f8f9fa;
+            --text-dark: #2c3e50;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-hover: 0 8px 25px rgba(0,0,0,0.15);
+            --comic-border: 3px solid #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.arabic {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            direction: rtl;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--white);
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 5px;
+            border: var(--comic-border);
+            transform: rotate(1deg);
+        }
+
+        body.arabic .lang-toggle {
+            right: auto;
+            left: 20px;
+            transform: rotate(-1deg);
+        }
+
+        .lang-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: var(--text-dark);
+            font-family: 'Comic Neue', cursive;
+            font-size: 1rem;
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: var(--white);
+            transform: scale(1.1);
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px) rotate(2deg);
+        }
+
+        /* Hero Section - The Wanted Poster */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--nightmare) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 8px solid var(--accent);
+        }
+
+        .hero::before {
+            content: '⚠️ TEXTBOOK VIOLATOR ⚠️';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            background: var(--accent);
+            padding: 0.5rem 2rem;
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            border: 3px solid white;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .wanted-poster {
+            background: #f4e4c1;
+            color: #2c3e50;
+            padding: 3rem;
+            border-radius: 10px;
+            border: 8px solid #5d4037;
+            box-shadow: 
+                0 0 0 4px #f4e4c1,
+                0 0 0 8px #5d4037,
+                15px 15px 0 rgba(0,0,0,0.3);
+            transform: rotate(-1deg);
+            position: relative;
+        }
+
+        .wanted-poster::before {
+            content: 'WANTED';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #c0392b;
+            color: white;
+            padding: 0.5rem 2rem;
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            border: 3px solid #5d4037;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+
+        .wanted-poster h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 3.5rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+
+        .wanted-poster .subtitle {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #5d4037;
+            margin-bottom: 1.5rem;
+        }
+
+        .crime-list {
+            background: white;
+            border: 3px solid #5d4037;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: left;
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.1rem;
+        }
+
+        body.arabic .crime-list {
+            text-align: right;
+        }
+
+        .crime-list li {
+            margin: 0.5rem 0;
+            list-style: none;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        body.arabic .crime-list li {
+            padding-left: 0;
+            padding-right: 2rem;
+        }
+
+        .crime-list li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: #c0392b;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        body.arabic .crime-list li::before {
+            left: auto;
+            right: 0;
+        }
+
+        .reward-box {
+            background: #27ae60;
+            color: white;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border: 3px solid #5d4037;
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            transform: rotate(1deg);
+        }
+
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        body.arabic .nav-dots {
+            right: auto;
+            left: 30px;
+        }
+
+        .nav-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .nav-dot.active {
+            background: var(--accent);
+            transform: scale(1.4);
+            border-color: var(--white);
+            box-shadow: 0 0 0 3px var(--accent);
+        }
+
+        .nav-dot:hover {
+            background: var(--accent);
+            transform: scale(1.2);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Bangers', cursive;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--primary);
+            position: relative;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+            transform: rotate(-1deg);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 200px;
+            height: 6px;
+            background: var(--accent);
+            margin: 1rem auto;
+            border-radius: 3px;
+            transform: rotate(2deg);
+        }
+
+        /* Sarcastic Intro Box */
+        .sarcasm-box {
+            background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 4px solid #2c3e50;
+            margin: 2rem 0;
+            position: relative;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.2);
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transform: rotate(1deg);
+        }
+
+        .sarcasm-box::before {
+            content: '⚠️ REALITY CHECK ⚠️';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #2c3e50;
+            padding: 0.3rem 1rem;
+            font-size: 0.9rem;
+            border-radius: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body.arabic .sarcasm-box::before {
+            left: auto;
+            right: 20px;
+        }
+
+        /* Timeline Cards */
+        .timeline-card {
+            background: white;
+            border: 4px solid #2c3e50;
+            border-radius: 15px;
+            margin: 3rem 0;
+            position: relative;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-8px) rotate(0.5deg);
+            box-shadow: 12px 12px 0 rgba(0,0,0,0.2);
+        }
+
+        .timeline-header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            font-family: 'Bangers', cursive;
+            font-size: 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .timeline-badge {
+            background: var(--accent);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-family: 'Comic Neue', cursive;
+            transform: rotate(-3deg);
+        }
+
+        .timeline-content {
+            padding: 2rem;
+            position: relative;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 4rem;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+
+        body.arabic .timeline-icon {
+            right: auto;
+            left: 20px;
+            transform: rotate(-15deg);
+        }
+
+        .timeline-quote {
+            background: #ecf0f1;
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.2rem;
+            font-style: italic;
+            position: relative;
+            border-radius: 0 10px 10px 0;
+        }
+
+        body.arabic .timeline-quote {
+            border-left: none;
+            border-right: 5px solid var(--accent);
+            border-radius: 10px 0 0 10px;
+        }
+
+        .timeline-quote::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            color: var(--accent);
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        /* Mechanism Cards with Attitude */
+        .mechanism-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border-top: 8px solid;
+            border-bottom: 4px solid #2c3e50;
+            border-left: 4px solid #2c3e50;
+            border-right: 4px solid #2c3e50;
+        }
+
+        .mechanism-card::before {
+            content: attr(data-sarcasm);
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-family: 'Comic Neue', cursive;
+            font-weight: bold;
+            transform: rotate(3deg);
+        }
+
+        body.arabic .mechanism-card::before {
+            right: auto;
+            left: 10px;
+            transform: rotate(-3deg);
+        }
+
+        .mechanism-card:hover {
+            transform: translateY(-10px) scale(1.02) rotate(-1deg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .mechanism-card.caffeine { 
+            border-top-color: var(--caffeine); 
+            background: linear-gradient(135deg, #fff 0%, #f5e6d3 100%);
+        }
+        .mechanism-card.magnesium { 
+            border-top-color: var(--magnesium); 
+            background: linear-gradient(135deg, #fff 0%, #d5f5e3 100%);
+        }
+        .mechanism-card.metamizole { 
+            border-top-color: var(--metamizole); 
+            background: linear-gradient(135deg, #fff 0%, #f0e6f5 100%);
+        }
+        .mechanism-card.exercise { 
+            border-top-color: var(--exercise); 
+            background: linear-gradient(135deg, #fff 0%, #fef9e7 100%);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .mechanism-card h3 {
+            font-family: 'Bangers', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .mechanism-card .science-bit {
+            background: rgba(0,0,0,0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+            border-left: 3px solid var(--primary);
+        }
+
+        body.arabic .mechanism-card .science-bit {
+            border-left: none;
+            border-right: 3px solid var(--primary);
+        }
+
+        /* The Cleric Section */
+        .cleric-section {
+            background: linear-gradient(135deg, var(--nightmare) 0%, #000000 100%);
+            color: white;
+            padding: 5rem 2rem;
+            margin: 3rem 0;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid var(--cleric);
+        }
+
+        .cleric-section::before {
+            content: '⛪';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .cleric-title {
+            font-family: 'Bangers', cursive;
+            font-size: 3rem;
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 3px 3px 0 rgba(255,255,255,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cleric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cleric-card {
+            background: rgba(255,255,255,0.1);
+            border: 3px solid var(--cleric);
+            border-radius: 15px;
+            padding: 2rem;
+            transform: rotate(var(--rotation));
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .cleric-card:nth-child(1) { --rotation: -2deg; }
+        .cleric-card:nth-child(2) { --rotation: 1deg; }
+        .cleric-card:nth-child(3) { --rotation: -1deg; }
+        .cleric-card:nth-child(4) { --rotation: 2deg; }
+
+        .cleric-card:hover {
+            transform: rotate(0deg) scale(1.05);
+            background: rgba(231, 76, 60, 0.2);
+            border-color: #f1c40f;
+        }
+
+        .cleric-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .cleric-card h4 {
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            color: #f1c40f;
+            margin-bottom: 1rem;
+        }
+
+        .cleric-quote {
+            font-family: 'Comic Neue', cursive;
+            font-style: italic;
+            font-size: 1.1rem;
+            border-left: 3px solid var(--accent);
+            padding-left: 1rem;
+            opacity: 0.9;
+        }
+
+        body.arabic .cleric-quote {
+            border-left: none;
+            border-right: 3px solid var(--accent);
+            padding-left: 0;
+            padding-right: 1rem;
+        }
+
+        /* Interactive Synergy */
+        .synergy-container {
+            background: white;
+            border: 4px solid #2c3e50;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .synergy-container::before {
+            content: 'THE FORBIDDEN COCKTAIL';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 2rem;
+            font-family: 'Bangers', cursive;
+            font-size: 1.3rem;
+            border: 3px solid #2c3e50;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+            white-space: nowrap;
+        }
+
+        .synergy-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid #2c3e50;
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.2);
+        }
+
+        .synergy-box:hover {
+            transform: translateX(10px);
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.3);
+        }
+
+        body.arabic .synergy-box:hover {
+            transform: translateX(-10px);
+        }
+
+        .synergy-box.active {
+            background: linear-gradient(135deg, var(--accent) 0%, #c0392b 100%);
+        }
+
+        .synergy-content {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid rgba(255,255,255,0.3);
+            animation: slideDown 0.5s ease;
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.1rem;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .synergy-box.active .synergy-content {
+            display: block;
+        }
+
+        /* Victory Stats */
+        .victory-section {
+            background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+            padding: 4rem 2rem;
+            border-radius: 30px;
+            margin: 3rem 0;
+            border: 4px solid #2c3e50;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .victory-section::before {
+            content: '🏆';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+        }
+
+        .victory-title {
+            font-family: 'Bangers', cursive;
+            font-size: 3rem;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 3px 3px 0 rgba(255,255,255,0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card {
+            background: white;
+            border: 4px solid #2c3e50;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transform: rotate(var(--rot));
+            box-shadow: 6px 6px 0 rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: rotate(0deg) scale(1.1);
+            z-index: 10;
+        }
+
+        .stat-card:nth-child(1) { --rot: -3deg; }
+        .stat-card:nth-child(2) { --rot: 2deg; }
+        .stat-card:nth-child(3) { --rot: -2deg; }
+        .stat-card:nth-child(4) { --rot: 3deg; }
+
+        .stat-number {
+            font-family: 'Bangers', cursive;
+            font-size: 4rem;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #2c3e50;
+        }
+
+        /* Conclusion */
+        .conclusion-box {
+            background: linear-gradient(135deg, var(--magnesium) 0%, #2ecc71 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            border: 4px solid #2c3e50;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.2);
+            position: relative;
+            margin: 3rem 0;
+        }
+
+        .conclusion-box::before {
+            content: 'THE VERDICT';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c3e50;
+            color: white;
+            padding: 0.5rem 2rem;
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            border: 3px solid white;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        .comic-footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 5rem;
+            border-top: 8px solid var(--accent);
+            position: relative;
+        }
+
+        .comic-footer::before {
+            content: 'THE END';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 3rem;
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            border: 4px solid white;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.3);
+        }
+
+        .heretic-stamp {
+            display: inline-block;
+            background: #c0392b;
+            color: white;
+            padding: 1.5rem 3rem;
+            border-radius: 10px;
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            transform: rotate(-5deg);
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px #c0392b;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .heretic-stamp::after {
+            content: '✓ APPROVED BY REALITY';
+            position: absolute;
+            bottom: -10px;
+            right: -20px;
+            background: #27ae60;
+            padding: 0.3rem 1rem;
+            font-size: 0.8rem;
+            border-radius: 20px;
+            transform: rotate(10deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .section-title { font-size: 2rem; }
+            .wanted-poster { padding: 2rem 1rem; }
+            .nav-dots { display: none; }
+            .timeline-header { flex-direction: column; gap: 0.5rem; }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Language Content */
+        .lang-content {
+            display: none;
+        }
+
+        .lang-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 6px;
+            border: 3px solid #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" onclick="switchLang('en')">English</button>
+        <button class="lang-btn" onclick="switchLang('ar')">العربية</button>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="scrollToSection('hero')" title="Wanted Poster"></div>
+        <div class="nav-dot" onclick="scrollToSection('confession')" title="The Confession"></div>
+        <div class="nav-dot" onclick="scrollToSection('timeline')" title="Timeline"></div>
+        <div class="nav-dot" onclick="scrollToSection('mechanisms')" title="The Science"></div>
+        <div class="nav-dot" onclick="scrollToSection('clerics')" title="The Clerics"></div>
+        <div class="nav-dot" onclick="scrollToSection('victory')" title="Victory"></div>
+        <div class="nav-dot" onclick="scrollToSection('conclusion')" title="Verdict"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="lang-content active" data-lang="en">
+                <div class="wanted-poster">
+                    <h1>THE MEDICAL HERETIC</h1>
+                    <div class="subtitle">Wanted for Crimes Against The Textbook</div>
+                    
+                    <div class="crime-list">
+                        <strong>CHARGES:</strong>
+                        <ul>
+                            <li>Using NSAIDs while asthmatic (IMPOSSIBLE!)</li>
+                            <li>Self-medicating with coffee and nuts (MADNESS!)</li>
+                            <li>Surviving 7 years without "proper" treatment (HERESY!)</li>
+                            <li>Questioning 10+ doctors' authority (BLASPHEMY!)</li>
+                            <li>Being alive despite page 247 saying otherwise</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reward-box">
+                        REWARD: One properly functioning respiratory system<br>
+                        <small>(Rarely seen in the wild since 2011)</small>
+                    </div>
+                </div>
+            </div>
+            <div class="lang-content" data-lang="ar">
+                <div class="wanted-poster">
+                    <h1>الكافر الطبي</h1>
+                    <div class="subtitle">مطلوب لجرائم ضد الكتاب المقدس</div>
+                    
+                    <div class="crime-list">
+                        <strong>التهم:</strong>
+                        <ul>
+                            <li>استخدام الآنس أثناء الربو (مستحيل!)</li>
+                            <li>العلاج الذاتي بالقهوة والمكسرات (جنون!)</li>
+                            <li>البقاء على قيد الحياة 7 سنوات بدون "علاج" مناسب (كفر!)</li>
+                            <li>التشكيك في سلطة 10+ أطباء (تجديف!)</li>
+                            <li>أن أكون حياً رغم صفحة 247 التي تقول غير ذلك</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reward-box">
+                        المكافأة: جهاز تنفسي يعمل بشكل صحيح<br>
+                        <small>(نادراً ما يُرى في البرية منذ 2011)</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Confession Section -->
+    <section id="confession">
+        <div class="lang-content active" data-lang="en">
+            <div class="sarcasm-box">
+                DISCLAIMER: The following case study violates multiple medical textbooks. 
+                Side effects include: breathing, sleeping through the night, and being labeled 
+                "mood-swingy" by professionals who read the same book 10 years ago.
+                <br><br>
+                <strong>Patient's note:</strong> "I never 'experimented with drugs.' I experimented with 
+                NOT suffocating. The clergy didn't approve."
+            </div>
+        </div>
+        <div class="lang-content" data-lang="ar">
+            <div class="sarcasm-box">
+                إخلاء مسؤولية: دراسة الحالة التالية تنتهك عدة كتب طبية. 
+                الآثار الجانبية تشمل: التنفس، النوم ليلاً، ووصفك بـ "مزاجي" 
+                من قبل محترفين قرأوا نفس الكتاب منذ 10 سنوات.
+                <br><br>
+                <strong>ملاحظة المريض:</strong> "لم أتجرب 'المخدرات'. جربت عدم الاختناق. 
+                رجال الدين لم يوافقوا."
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline">
+        <div class="lang-content active" data-lang="en">
+            <h2 class="section-title">The Heretic's Timeline</h2>
+            
+            <div class="timeline-card">
+                <div class="timeline-header">
+                    2005: The Pre-Heretic Era
+                    <span class="timeline-badge">The Setup</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">🚬</div>
+                    <p><strong>The Scene:</strong> Heavy tobacco consumption begins. Also started the "sacred trinity" of 
+                    <span style="background: #f39c12; padding: 0 5px; color: white;">almonds + caffeine</span>. 
+                    Little did I know I was planting seeds of medical rebellion.</p>
+                    
+                    <div class="timeline-quote">
+                        "Just enjoying life, Doc! Nothing to see here! (Future me will weaponize this)"
+                    </div>
+                    
+                    <p style="background: #ecf0f1; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                        <strong>Doctor's prediction:</strong> "You'll regret this."<br>
+                        <strong>Reality:</strong> Regretted the tobacco, not the almonds. Oops.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-card" style="border-color: var(--metamizole);">
+                <div class="timeline-header" style="background: var(--metamizole);">
+                    2011: The Discovery (KABOOM!)
+                    <span class="timeline-badge">THE MIRACLE</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">💊</div>
+                    <p>Started with <strong>Atarax</strong>, then upgraded to <strong>Nalgesic</strong> (Metamizole). 
+                    Suddenly: <span style="background: #27ae60; color: white; padding: 0 5px;">SILENCE.</span> 
+                    No attacks. No 3 AM suffocation parties. Just... sleep.</p>
+                    
+                    <div class="timeline-quote" style="border-color: var(--metamizole);">
+                        "Wait... I'm not dying tonight? Is this even LEGAL?"
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%); color: white; padding: 1.5rem; border-radius: 10px; margin-top: 1rem; text-align: center; font-weight: bold;">
+                        ⚡ 7 YEARS OF PERFECT SLEEP INCOMING ⚡
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-card" style="border-color: var(--doctor);">
+                <div class="timeline-header" style="background: var(--doctor);">
+                    2018: The Diagnosis & The Gaslighting
+                    <span class="timeline-badge">PLOT TWIST</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">🧠</div>
+                    <p>Finally diagnosed with asthma. <strong>BUT WAIT!</strong> Also diagnosed with 
+                    <span style="background: #e74c3c; color: white; padding: 0 5px;">"Mood-Swing Disorder"</span> 
+                    because I dared to ask why Nalgesic worked when their holy textbook said it shouldn't.</p>
+                    
+                    <div class="timeline-quote" style="border-color: #e74c3c;">
+                        "You can't be healthy AND use NSAIDs. That's IMPOSSIBLE. You must be bipolar. 
+                        Take these pills that definitely won't affect your mood. Trust us, we read a book."
+                    </div>
+                    
+                    <p style="background: #2c3e50; color: white; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                        <strong>Translation:</strong> "We don't understand why you're alive, 
+                        so we'll pathologize your survival."
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-card" style="border-color: #8e44ad; border-style: dashed;">
+                <div class="timeline-header" style="background: #8e44ad;">
+                    2018-2024: The Inquisition
+                    <span class="timeline-badge">10+ DOCTORS</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">👨‍⚕️</div>
+                    <p>Entered social circles with <strong>10+ doctors</strong>. Instead of curiosity: 
+                    <span style="background: #f1c40f; padding: 0 5px;">WAR.</span></p>
+                    
+                    <ul style="list-style: none; margin: 1rem 0; font-weight: bold;">
+                        <li>🚫 Fighting me (because data is scary)</li>
+                        <li>🚫 Arguing with me (because ego > evidence)</li>
+                        <li>🚫 Branding me "unethical" (for self-experimentation)</li>
+                        <li>🚫 Enforcing the textbook (like medical clergy)</li>
+                        <li>✅ Helping me: ZERO. ZILCH. NADA.</li>
+                    </ul>
+                    
+                    <div class="timeline-quote" style="border-color: #8e44ad;">
+                        "How DARE you experiment on yourself! Only WE are allowed to do that! 
+                        (After IRB approval, 5 years of paperwork, and forgetting to check if almonds work)"
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="lang-content" data-lang="ar">
+            <h2 class="section-title">الخط الزمني للكافر</h2>
+            
+            <div class="timeline-card">
+                <div class="timeline-header">
+                    2005: عصر ما قبل الكفر
+                    <span class="timeline-badge">البداية</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">🚬</div>
+                    <p><strong>المشهد:</strong> بدأ استهلاك التبغ بكثرة. بدأت أيضاً "الثالوث المقدس" من 
+                    <span style="background: #f39c12; padding: 0 5px; color: white;">اللوز + الكافيين</span>. 
+                    لم أكن أعلم أنني أزرع بذور التمرد الطبي.</p>
+                    
+                    <div class="timeline-quote">
+                        "أنا فقط أستمتع بالحياة يا دكتور! لا شيء يستحق الذكر! (سأسلح بهذا في المستقبل)"
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-card" style="border-color: var(--metamizole);">
+                <div class="timeline-header" style="background: var(--metamizole);">
+                    2011: الاكتشاف (كابوم!)
+                    <span class="timeline-badge">المعجزة</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">💊</div>
+                    <p>بدأت بـ <strong>أتاراكس</strong>، ثم انتقلت إلى <strong>نالجيزيك</strong> (ميتاميزول). 
+                    فجأة: <span style="background: #27ae60; color: white; padding: 0 5px;">صمت.</span> 
+                    لا نوبات. لا حفلات اختناق في الثالثة صباحاً. فقط... نوم.</p>
+                    
+                    <div class="timeline-quote" style="border-color: var(--metamizole);">
+                        "انتظر... لن أموت الليلة؟ هل هذا قانوني حتى؟"
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-card" style="border-color: var(--doctor);">
+                <div class="timeline-header" style="background: var(--doctor);">
+                    2018: التشخيص والتضليل
+                    <span class="timeline-badge">مقلب</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">🧠</div>
+                    <p>أخيراً تم تشخيصي بالربو. <strong>لكن انتظر!</strong> تم تشخيصي أيضاً بـ 
+                    <span style="background: #e74c3c; color: white; padding: 0 5px;">"اضطراب المزاج"</span> 
+                    لأنني تجرأت على السؤال لماذا نالجيزيك نجح بينما كتابهم المقدس قال أنه لا ينبغي.</p>
+                    
+                    <div class="timeline-quote" style="border-color: #e74c3c;">
+                        "لا يمكنك أن تكون بصحة جيدة AND تستخدم الآنس. هذا مستحيل. يجب أن تكون ثنائي القطب. 
+                        خذ هذه الحبوب التي لن تؤثر بالتأكيد على مزاجك. ثق بنا، لقد قرأنا كتاباً."
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-card" style="border-color: #8e44ad; border-style: dashed;">
+                <div class="timeline-header" style="background: #8e44ad;">
+                    2018-2024: المحاكم التفتيشية
+                    <span class="timeline-badge">10+ أطباء</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">👨‍⚕️</div>
+                    <p>دخلت دوائر اجتماعية مع <strong>10+ أطباء</strong>. بدلاً من الفضول: 
+                    <span style="background: #f1c40f; padding: 0 5px;">حرب.</span></p>
+                    
+                    <ul style="list-style: none; margin: 1rem 0; font-weight: bold;">
+                        <li>🚫 يحاربونني (لأن البيانات مخيفة)</li>
+                        <li>🚫 يجادلونني (لأن الأنا > الأدلة)</li>
+                        <li>🚫 يصفونني بـ "غير أخلاقي" (للتجربة الذاتية)</li>
+                        <li>🚫 يفرضون الكتاب (مثل رجال الدين الطبيين)</li>
+                        <li>✅ مساعدتي: صفر. لا شيء. عدم.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mechanisms Section -->
+    <section id="mechanisms">
+        <div class="lang-content active" data-lang="en">
+            <h2 class="section-title">The Forbidden Science</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem; font-family: 'Comic Neue', cursive;">
+                "But how does it WORK?" cried the clergy. "Magic," said the patient. "Also biochemistry."
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div class="mechanism-card caffeine" data-sarcasm="The Devil's Bean">
+                    <div class="card-icon">☕</div>
+                    <h3>CAFFEINE</h3>
+                    <p><strong>The Adenosine Antagonist</strong></p>
+                    <div class="science-bit">
+                        Blocks A1 receptors → stops adenosine from choking you in your sleep. 
+                        Modulates A2A → keeps anti-inflammatory pathways open. 
+                        Basically tells your lungs to chill out.
+                    </div>
+                    <p style="font-family: 'Comic Neue', cursive; font-style: italic; color: var(--caffeine);">
+                        "Known since 1850. Ignored since... forever."
+                    </p>
+                </div>
+
+                <div class="mechanism-card magnesium" data-sarcasm="Just Nuts">
+                    <div class="card-icon">🥜</div>
+                    <h3>MAGNESIUM (Almonds)</h3>
+                    <p><strong>The Mast Cell Whisperer</strong></p>
+                    <div class="science-bit">
+                        Blocks calcium channels → mast cells can't degranulate. 
+                        Inhibits NF-κB → inflammation genes stay quiet. 
+                        Enhances adrenaline's effects. Nature's chill pill.
+                    </div>
+                    <p style="font-family: 'Comic Neue', cursive; font-style: italic; color: var(--magnesium);">
+                        "Doctors: 'Eat almonds? That's not evidence-based!' 
+                        Patient: 'I'm not suffocating. That's my evidence.'"
+                    </p>
+                </div>
+
+                <div class="mechanism-card metamizole" data-sarcasm="Not THAT NSAID">
+                    <div class="card-icon">💊</div>
+                    <h3>METAMIZOLE (Nalgesic)</h3>
+                    <p><strong>The Pro-Drug Loophole</strong></p>
+                    <div class="science-bit">
+                        Weak COX inhibition. Metabolite-dependent action. 
+                        Different kinetic profile than ibuprofen/aspirin. 
+                        Often tolerated by aspirin-sensitive patients. 
+                        The NSAID that doesn't read the textbook.
+                    </div>
+                    <p style="font-family: 'Comic Neue', cursive; font-style: italic; color: var(--metamizole);">
+                        "Page 247 says this should kill me. 
+                        Page 247 appears to be wrong. 
+                        Shocking, I know."
+                    </p>
+                </div>
+
+                <div class="mechanism-card exercise" data-sarcasm="The Hard Way">
+                    <div class="card-icon">🏃</div>
+                    <h3>4-HOUR WALKS</h3>
+                    <p><strong>Endogenous Adrenaline Factory</strong></p>
+                    <div class="science-bit">
+                        Sustained high-intensity exercise → natural catecholamine release. 
+                        Norepinephrine abolishes exercise-induced bronchoconstriction. 
+                        No β2AR desensitization (unlike inhaler overuse). 
+                        The original bronchodilator.
+                    </div>
+                    <p style="font-family: 'Comic Neue', cursive; font-style: italic; color: var(--exercise);">
+                        "Doctor: 'Take this inhaler.' 
+                        Patient: 'Or I could just walk until I can breathe.' 
+                        Doctor: 'That's not in the guidelines!' 
+                        Patient: 'I AM the guidelines now.'"
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="lang-content" data-lang="ar">
+            <h2 class="section-title">العلم الممنوع</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem; font-family: 'Comic Neue', cursive;">
+                "لكن كيف يعمل؟" صرخ رجال الدين. "سحر"، قال المريض. "وأيضاً الكيمياء الحيوية."
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div class="mechanism-card caffeine" data-sarcasm="حبة الشيطان">
+                    <div class="card-icon">☕</div>
+                    <h3>الكافيين</h3>
+                    <p><strong>مضاد الأدينوزين</strong></p>
+                    <div class="science-bit">
+                        يحجب مستقبلات A1 ← يمنع الأدينوزين من خنقك أثناء نومك. 
+                        يُعدّل A2A ← يبقي المسارات المضادة للالتهابات مفتوحة. 
+                        يخبر رئتيك بشكل أساسي أن تهدأ.
+                    </div>
+                </div>
+
+                <div class="mechanism-card magnesium" data-sarcasm="مجرد مكسرات">
+                    <div class="card-icon">🥜</div>
+                    <h3>المغنيسيوم (اللوز)</h3>
+                    <p><strong>همس الخلايا البدينة</strong></p>
+                    <div class="science-bit">
+                        يحجب قنوات الكالسيوم ← الخلايا البدينة لا يمكنها التحلل. 
+                        يثبط NF-κB ← جينات الالتهاب تبقى هادئة. 
+                        يعزز تأثيرات الأدرينالين. حبة الهدوء الطبيعية.
+                    </div>
+                </div>
+
+                <div class="mechanism-card metamizole" data-sarcasm="ليس ذلك الآنس">
+                    <div class="card-icon">💊</div>
+                    <h3>الميتاميزول (نالجيزيك)</h3>
+                    <p><strong>ثغرة الدواء الأولي</strong></p>
+                    <div class="science-bit">
+                        تثبيط ضعيف لكوكس. عمل يعتمد على المستقلب. 
+                        ملف حركي مختلف عن الإيبوبروفين/الأسبرين. 
+                        غالباً ما يُتحمل من مرضى حساسية الأسبرين. 
+                        الآنس الذي لا يقرأ الكتاب.
+                    </div>
+                </div>
+
+                <div class="mechanism-card exercise" data-sarcasm="الطريق الصعب">
+                    <div class="card-icon">🏃</div>
+                    <h3>المشي 4 ساعات</h3>
+                    <p><strong>مصنع الأدرينالين الداخلي</strong></p>
+                    <div class="science-bit">
+                        تمرين مكثف مستمر ← إفراز طبيعي للكاتيكولامينات. 
+                        النورأدرينالين يلغي التضيّق القصبي المُحفّز بالتمرين. 
+                        لا تنميط β2AR (على عكس الإفراط في الاستنشاق). 
+                        الموسّع القصبي الأصلي.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Cleric Army Section -->
+    <section id="clerics" class="cleric-section">
+        <div class="lang-content active" data-lang="en">
+            <h2 class="cleric-title">THE CLERIC DOCTORS ⛪</h2>
+            <p style="text-align: center; font-size: 1.3rem; margin-bottom: 2rem; opacity: 0.9; font-family: 'Comic Neue', cursive;">
+                "We don't care that you've been symptom-free for 7 years. 
+                The textbook says you're wrong, and the textbook is never wrong. 
+                (Except when it is, which is your fault somehow)"
+            </p>
+            
+            <div class="cleric-grid">
+                <div class="cleric-card">
+                    <span class="cleric-emoji">🚪</span>
+                    <h4>The Gatekeeper</h4>
+                    <div class="cleric-quote">
+                        "NSAIDs are contraindicated. Period. I don't care about your 'experience' 
+                        or 'not dying.' Those are anecdotal. My textbook is double-blind peer-reviewed 
+                        (by people who also didn't check if almonds work)."
+                    </div>
+                </div>
+                
+                <div class="cleric-card">
+                    <span class="cleric-emoji">📚</span>
+                    <h4>The Textbook Zealot</h4>
+                    <div class="cleric-quote">
+                        "Page 247 clearly states that you should be experiencing severe 
+                        bronchoconstriction right now. Are you SURE you're not suffocating? 
+                        Maybe you're suffocating and don't know it. That's a symptom of something. 
+                        Probably mood swings."
+                    </div>
+                </div>
+                
+                <div class="cleric-card">
+                    <span class="cleric-emoji">🧠</span>
+                    <h4>The Psychologizer</h4>
+                    <div class="cleric-quote">
+                        "You think almonds help your asthma? Classic hypochondria. 
+                        And believing Nalgesic works? Delusions of grandeur. 
+                        Here's a psychiatrist. No, don't ask why we pathologize survival. 
+                        That's also a symptom."
+                    </div>
+                </div>
+                
+                <div class="cleric-card">
+                    <span class="cleric-emoji">⚖️</span>
+                    <h4>The Ethics Police</h4>
+                    <div class="cleric-quote">
+                        "Self-experimentation is UNETHICAL! Now take this drug we tested on 
+                        50 white males aged 18-25 and extrapolated to everyone. 
+                        That's science. Your breathing is... anecdotal."
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem; text-align: center; font-size: 1.5rem; color: #f1c40f; font-weight: bold; font-family: 'Comic Neue', cursive;">
+                "DOCTORS became CLERGICS and wanted to ENFORCE the textbook.<br>
+                I became a HERETIC and kept breathing anyway."
+            </div>
+        </div>
+        <div class="lang-content" data-lang="ar">
+            <h2 class="cleric-title">رجال الدين الأطباء ⛪</h2>
+            <p style="text-align: center; font-size: 1.3rem; margin-bottom: 2rem; opacity: 0.9; font-family: 'Comic Neue', cursive;">
+                "لا يهمنا أنك كنت خالياً من الأعراض لمدة 7 سنوات. 
+                الكتاب يقول أنك مخطئ، والكتاب لا يخطئ أبداً. 
+                (إلا عندما يخطئ، وهذا خطأك بطريقة ما)"
+            </p>
+            
+            <div class="cleric-grid">
+                <div class="cleric-card">
+                    <span class="cleric-emoji">🚪</span>
+                    <h4>حارس البوابة</h4>
+                    <div class="cleric-quote">
+                        "الآنس ممنوعة. نقطة. لا يهمني 'تجربتك' أو 'عدم موتك'. 
+                        هذه قصص شخصية. كتابي محكوم عليه بأعمى من النظراء 
+                        (من قبل أشخاص لم يفحصوا أيضاً إذا كانت اللوز تعمل)."
+                    </div>
+                </div>
+                
+                <div class="cleric-card">
+                    <span class="cleric-emoji">📚</span>
+                    <h4>زاهي الكتاب</h4>
+                    <div class="cleric-quote">
+                        "صفحة 247 تنص بوضوح على أنك يجب أن تعاني من تضيّق قصبي شديد الآن. 
+                        هل أنت متأكد أنك لا تختنق؟ ربما تختنق ولا تدري. 
+                        هذه أعراض شيء ما. ربما تقلبات المزاج."
+                    </div>
+                </div>
+                
+                <div class="cleric-card">
+                    <span class="cleric-emoji">🧠</span>
+                    <h4>المُسيّس النفسي</h4>
+                    <div class="cleric-quote">
+                        "تعتقد أن اللوز يساعد ربوك؟ هيپوكوندريا كلاسيكية. 
+                        والاعتقاد بأن النالجيزيك يعمل؟ أوهام العظمة. 
+                        إليك طبيب نفسي. لا، لا تسأل لماذا نُسيّس البقاء على قيد الحياة. 
+                        هذه أيضاً عرض."
+                    </div>
+                </div>
+                
+                <div class="cleric-card">
+                    <span class="cleric-emoji">⚖️</span>
+                    <h4>شرطة الأخلاق</h4>
+                    <div class="cleric-quote">
+                        "التجربة الذاتية غير أخلاقية! الآن خذ هذا الدواء الذي اختبرناه 
+                        على 50 ذكراً أبيضاً بعمر 18-25 وعممناه على الجميع. 
+                        هذا علم. تنفسك... قصص شخصية."
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem; text-align: center; font-size: 1.5rem; color: #f1c40f; font-weight: bold; font-family: 'Comic Neue', cursive;">
+                "الأطباء أصبحوا رجال دين وأرادوا فرض الكتاب.<br>
+                أصبحت كافراً وواصلت التنفس على أي حال."
+            </div>
+        </div>
+    </section>
+
+    <!-- Victory Section -->
+    <section id="victory" class="victory-section">
+        <div class="lang-content active" data-lang="en">
+            <h2 class="victory-title">THE HERETIC STANDS VINDICATED</h2>
+            <p style="text-align: center; font-size: 1.3rem; max-width: 600px; margin: 0 auto; color: #2c3e50; font-weight: bold;">
+                13 years of self-management. 7 years of perfect control. 
+                Still breathing while the clerics preach from their textbooks.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">13</div>
+                    <div class="stat-label">Years Self-Managing</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">Attack-Free Years</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Doctors Fought</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Fucks Given</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; background: white; display: inline-block; padding: 2rem; border-radius: 20px; border: 4px solid #2c3e50; transform: rotate(-2deg); box-shadow: 8px 8px 0 rgba(0,0,0,0.2); max-width: 600px;">
+                <p style="font-size: 1.4rem; font-weight: bold; margin-bottom: 1rem; color: #2c3e50; font-family: 'Comic Neue', cursive;">
+                    "The patient is I."
+                </p>
+                <p style="font-size: 1.2rem; color: #666; font-family: 'Comic Neue', cursive;">
+                    And I'm still here. Still breathing. Still right.<br>
+                    Sorry your textbook didn't prepare you for reality.
+                </p>
+            </div>
+        </div>
+        <div class="lang-content" data-lang="ar">
+            <h2 class="victory-title">الكافر يقف مبرّراً</h2>
+            <p style="text-align: center; font-size: 1.3rem; max-width: 600px; margin: 0 auto; color: #2c3e50; font-weight: bold;">
+                13 سنة من العلاج الذاتي. 7 سنوات من التحكم المثالي. 
+                ما زلت أتنفس بينما رجال الدين يعظون من كتبهم.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">13</div>
+                    <div class="stat-label">سنة علاج ذاتي</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">سنوات بدون نوبات</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">أطباء حاربتهم</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">اهتمامات معطاة</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; background: white; display: inline-block; padding: 2rem; border-radius: 20px; border: 4px solid #2c3e50; transform: rotate(-2deg); box-shadow: 8px 8px 0 rgba(0,0,0,0.2); max-width: 600px;">
+                <p style="font-size: 1.4rem; font-weight: bold; margin-bottom: 1rem; color: #2c3e50; font-family: 'Comic Neue', cursive;">
+                    "المريض هو أنا."
+                </p>
+                <p style="font-size: 1.2rem; color: #666; font-family: 'Comic Neue', cursive;">
+                    ومازلت هنا. ما زلت أتنفس. ما زلت على حق.<br>
+                    آسف أن كتابك لم يُعدّك للواقع.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section id="conclusion">
+        <div class="lang-content active" data-lang="en">
+            <div class="conclusion-box">
+                <h3 style="font-family: 'Bangers', cursive; font-size: 2rem; margin-bottom: 1.5rem; text-align: center;">THE VERDICT</h3>
+                <p style="font-size: 1.2rem; text-align: center; max-width: 800px; margin: 0 auto;">
+                    This case illustrates <strong>precision medicine before genomics</strong>: a patient who discovered 
+                    that the adenosine-leukotriene-mast cell axis could be modulated through caffeine, magnesium, 
+                    and an atypical NSAID—while 10+ doctors were busy reading from the same outdated scripture.
+                </p>
+                <div style="margin-top: 2rem; background: rgba(255,255,255,0.2); padding: 2rem; border-radius: 15px;">
+                    <h4 style="margin-bottom: 1rem; text-align: center;">The Biological Plausibility is Strong:</h4>
+                    <ul style="list-style: none; text-align: center; font-size: 1.1rem;">
+                        <li>✓ Caffeine's adenosine antagonism: <strong>Well-documented since 1850</strong></li>
+                        <li>✓ Magnesium's mast cell stabilization: <strong>Established biochemistry</strong></li>
+                        <li>✓ Metamizole's atypical pharmacology: <strong>Distinct from traditional NSAIDs</strong></li>
+                        <li>✓ Endogenous catecholamines: <strong>Abolish exercise-induced asthma</strong></li>
+                        <li>✓ The patient's survival: <strong>Inconvenient for the clergy</strong></li>
+                    </ul>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; font-size: 1.1rem; font-style: italic;">
+                    This warrants formal study as a <strong>non-pharmacological + low-dose pharmacological</strong> approach.<br>
+                    Or we could just keep calling it "mood swings." Your move, medicine.
+                </p>
+            </div>
+        </div>
+        <div class="lang-content" data-lang="ar">
+            <div class="conclusion-box">
+                <h3 style="font-family: 'Bangers', cursive; font-size: 2rem; margin-bottom: 1.5rem; text-align: center;">الحكم</h3>
+                <p style="font-size: 1.2rem; text-align: center; max-width: 800px; margin: 0 auto;">
+                    توضح هذه الحالة <strong>الطب الدقيق قبل الجينوميات</strong>: مريض اكتشف أن محور 
+                    الأدينوزين-اللوكوترين-الخلية البدينة يمكن تعديله عبر الكافيين والمغنيسيوم 
+                    وآنس غير نمطي—بينما كان 10+ أطباء مشغولين بالقراءة من نفس الكتاب المقدس القديم.
+                </p>
+                <div style="margin-top: 2rem; background: rgba(255,255,255,0.2); padding: 2rem; border-radius: 15px;">
+                    <h4 style="margin-bottom: 1rem; text-align: center;">الجدارة البيولوجية قوية:</h4>
+                    <ul style="list-style: none; text-align: center; font-size: 1.1rem;">
+                        <li>✓ تثبيط الأدينوزين بالكافيين: <strong>موثّق جيداً منذ 1850</strong></li>
+                        <li>✓ تثبيت الخلايا البدينة بالمغنيسيوم: <strong>كيمياء حيوية مُثبتة</strong></li>
+                        <li>✓ علم الأدوية غير النمطي للميتاميزول: <strong>مختلف عن الآنس التقليدية</strong></li>
+                        <li>✓ الكاتيكولامينات الداخلية: <strong>تلغي الربو المُحفّز بالتمرين</strong></li>
+                        <li>✓ بقاء المريض على قيد الحياة: <strong>غير مريح لرجال الدين</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="comic-footer">
+        <div class="lang-content active" data-lang="en">
+            <p style="font-size: 1.3rem; margin-bottom: 1rem; font-family: 'Comic Neue', cursive;">
+                * Dedicated to every patient who was told "that's impossible" 
+                while standing there, living proof that it wasn't. *
+            </p>
+            <div class="heretic-stamp">
+                CERTIFIED MEDICAL HERETIC
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.7; font-size: 0.9rem;">
+                Not approved by the Textbook Orthodoxy | Results may vary | Side effects include being right<br>
+                Case Study: 38-year-old male, 15-year self-management protocol | 10+ doctors wrong | 1 patient vindicated
+            </p>
+        </div>
+        <div class="lang-content" data-lang="ar">
+            <p style="font-size: 1.3rem; margin-bottom: 1rem; font-family: 'Comic Neue', cursive;">
+                * مكرس لكل مريض قيل له "هذا مستحيل" بينما كان يقف هناك، دليلاً حياً على أنه ليس كذلك. *
+            </p>
+            <div class="heretic-stamp">
+                كافر طبي معتمد
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.7; font-size: 0.9rem;">
+                غير معتمد من الأرثوذكسية الكتابية | النتائج قد تختلف | الآثار الجانبية تشمل أن تكون على حق<br>
+                دراسة حالة: ذكر 38 عاماً، بروتوكول علاج ذاتي 15 سنة | 10+ أطباء مخطئون | 1 مريض مبرّر
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Language Switching
+        function switchLang(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            if (lang === 'ar') {
+                document.body.classList.add('arabic');
+                document.body.setAttribute('dir', 'rtl');
+            } else {
+                document.body.classList.remove('arabic');
+                document.body.setAttribute('dir', 'ltr');
+            }
+            
+            document.querySelectorAll('.lang-content').forEach(content => {
+                content.classList.remove('active');
+                if (content.getAttribute('data-lang') === lang) {
+                    content.classList.add('active');
+                }
+            });
+        }
+
+        // Smooth Scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Navigation Dots Update
+        function updateNavDots() {
+            const sections = ['hero', 'confession', 'timeline', 'mechanisms', 'clerics', 'victory', 'conclusion'];
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach((section, index) => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const offsetTop = element.offsetTop;
+                    const offsetHeight = element.offsetHeight;
+                    
+                    if (scrollPos >= offsetTop && scrollPos < offsetTop + offsetHeight) {
+                        document.querySelectorAll('.nav-dot').forEach((dot, dotIndex) => {
+                            dot.classList.toggle('active', dotIndex === index);
+                        });
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateNavDots);
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0) rotate(var(--rotation, 0deg))';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-card, .mechanism-card, .cleric-card, .stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+            observer.observe(el);
+        });
+
+        // Click effects for cleric cards
+        document.querySelectorAll('.cleric-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'rotate(var(--rotation)) scale(1.05)';
+                }, 100);
+            });
+        });
+
+        // Initialize
+        updateNavDots();
+    </script>
+</body>
+</html>

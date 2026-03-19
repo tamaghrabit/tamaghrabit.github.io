@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asthma Management: Caffeine, Magnesium & NSAIDs | إدارة الربو</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #2d5a87;
+            --accent: #e74c3c;
+            --caffeine: #6f4e37;
+            --magnesium: #27ae60;
+            --metamizole: #8e44ad;
+            --exercise: #f39c12;
+            --bg-light: #f8f9fa;
+            --text-dark: #2c3e50;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-hover: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.arabic {
+            font-family: 'Noto Sans Arabic', 'Noto Naskh Arabic', sans-serif;
+            direction: rtl;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--white);
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 5px;
+        }
+
+        body.arabic .lang-toggle {
+            right: auto;
+            left: 20px;
+        }
+
+        .lang-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: var(--text-dark);
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .hero .arabic-title {
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 2.5rem;
+            margin-top: 1rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Navigation */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        body.arabic .nav-dots {
+            right: auto;
+            left: 30px;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .nav-dot.active {
+            background: var(--accent);
+            transform: scale(1.3);
+            border-color: var(--white);
+        }
+
+        .nav-dot:hover {
+            background: var(--accent);
+            transform: scale(1.2);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Colored Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .mechanism-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border-top: 5px solid;
+        }
+
+        .mechanism-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mechanism-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .mechanism-card:hover::before {
+            opacity: 1;
+        }
+
+        .mechanism-card.caffeine { border-color: var(--caffeine); }
+        .mechanism-card.magnesium { border-color: var(--magnesium); }
+        .mechanism-card.metamizole { border-color: var(--metamizole); }
+        .mechanism-card.exercise { border-color: var(--exercise); }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .mechanism-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .mechanism-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mechanism-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        body.arabic .mechanism-card li {
+            padding-left: 0;
+            padding-right: 1.5rem;
+        }
+
+        .mechanism-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        body.arabic .mechanism-card li::before {
+            left: auto;
+            right: 0;
+            content: '←';
+        }
+
+        /* Interactive Table */
+        .comparison-table {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin: 3rem 0;
+        }
+
+        .table-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s ease;
+        }
+
+        .table-row:hover {
+            background: var(--bg-light);
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .table-cell {
+            padding: 1.5rem;
+            border-right: 1px solid #eee;
+        }
+
+        body.arabic .table-cell {
+            border-right: none;
+            border-left: 1px solid #eee;
+        }
+
+        .table-cell:last-child {
+            border-right: none;
+            border-left: none;
+        }
+
+        .table-cell.header {
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(30, 58, 95, 0.05);
+        }
+
+        /* Hover Links */
+        .hover-link {
+            color: var(--secondary);
+            text-decoration: none;
+            position: relative;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .hover-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .hover-link:hover {
+            color: var(--accent);
+        }
+
+        .hover-link:hover::after {
+            width: 100%;
+        }
+
+        /* Synergy Diagram */
+        .synergy-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .synergy-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .synergy-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(30, 58, 95, 0.3);
+        }
+
+        .synergy-content {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .synergy-box.active .synergy-content {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Highlight Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+            border-left: 5px solid var(--accent);
+            padding: 2rem;
+            border-radius: 0 15px 15px 0;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        body.arabic .highlight-box {
+            border-left: none;
+            border-right: 5px solid var(--accent);
+            border-radius: 15px 0 0 15px;
+        }
+
+        .highlight-box::before {
+            content: '⚠️';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 2rem;
+            background: var(--white);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        body.arabic .highlight-box::before {
+            left: auto;
+            right: 20px;
+        }
+
+        /* Conclusion Section */
+        .conclusion {
+            background: linear-gradient(135deg, var(--magnesium) 0%, #2ecc71 100%);
+            color: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .conclusion h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .references {
+            max-width: 800px;
+            margin: 2rem auto;
+            text-align: left;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        body.arabic .references {
+            text-align: right;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .table-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-cell {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            body.arabic .table-cell {
+                border-left: none;
+            }
+            
+            .nav-dots {
+                display: none;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hide/Show Language Content */
+        .lang-content {
+            display: none;
+        }
+
+        .lang-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" onclick="switchLang('en')">English</button>
+        <button class="lang-btn" onclick="switchLang('ar')">العربية</button>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="scrollToSection('hero')" title="Home"></div>
+        <div class="nav-dot" onclick="scrollToSection('standard')" title="Standard View"></div>
+        <div class="nav-dot" onclick="scrollToSection('discovery')" title="Key Discovery"></div>
+        <div class="nav-dot" onclick="scrollToSection('mechanisms')" title="Mechanisms"></div>
+        <div class="nav-dot" onclick="scrollToSection('synergy')" title="Synergy"></div>
+        <div class="nav-dot" onclick="scrollToSection('conclusion')" title="Conclusion"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="lang-content active" data-lang="en">
+                <h1>Rethinking Asthma Management</h1>
+                <p class="subtitle">The Caffeine-Magnesium-Metamizole Protocol</p>
+                <p style="font-size: 1.1rem; opacity: 0.8;">A 15-year case study challenging conventional NSAID contraindications in asthma</p>
+            </div>
+            <div class="lang-content" data-lang="ar">
+                <h1 class="arabic-title">إعادة التفكير في إدارة الربو</h1>
+                <p class="subtitle">بروتوكول الكافيين-المغنيسيوم-الميتاميزول</p>
+                <p style="font-size: 1.1rem; opacity: 0.8;">دراسة حالة لمدة 15 عاماً تتحدى الموانع القياسية للآنس في الربو</p>
+            </div>
+            <div class="scroll-indicator" onclick="scrollToSection('standard')">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Standard View Section -->
+    <section id="standard">
+        <div class="lang-content active" data-lang="en">
+            <h2 class="section-title">The Standard Medical View</h2>
+            <div class="highlight-box">
+                <h3>Conventional Teaching</h3>
+                <p>NSAIDs are <strong>contraindicated</strong> in asthma because they inhibit COX-1, shunting arachidonic acid toward the 5-lipoxygenase pathway, causing leukotriene overproduction and bronchoconstriction <a href="#" class="hover-link">[16][19]</a>.</p>
+            </div>
+            <p style="text-align: center; font-size: 1.2rem; margin: 2rem 0;">However, this case presents a fascinating exception...</p>
+        </div>
+        <div class="lang-content" data-lang="ar">
+            <h2 class="section-title">الرأي الطبي القياسي</h2>
+            <div class="highlight-box">
+                <h3>التعليم التقليدي</h3>
+                <p>مضادات الالتهاب غير الستيرويدية <strong>ممنوعة</strong> في الربو لأنها تثبط إنزيم كوكس-1، مما يحوّل حمض الأراكيدونيك نحو مسار 5-ليبوكسيجيناز، مسببةً فرط إنتاج اللوكوترينات وتضيّق القصبات الهوائية <a href="#" class="hover-link">[16][19]</a>.</p>
+            </div>
+            <p style="text-align: center; font-size: 1.2rem; margin: 2rem 0;">ومع ذلك، تقدم هذه الحالة استثناءً رائعاً...</p>
+        </div>
+    </section>
+
+    <!-- Key Discovery Section -->
+    <section id="discovery" style="background: rgba(142, 68, 173, 0.05); border-radius: 30px; margin: 2rem auto;">
+        <div class="lang-content active" data-lang="en">
+            <h2 class="section-title">Critical Discovery</h2>
+            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: var(--shadow); margin: 2rem 0;">
+                <h3 style="color: var(--metamizole); font-size: 1.8rem; margin-bottom: 1rem;">Nalgesic is NOT a Typical NSAID</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;"><strong>Nalgesic = Metamizole (Dipyrone)</strong>, a pyrazolone derivative pharmacologically distinct from ibuprofen/aspirin.</p>
+                
+                <div class="comparison-table">
+                    <div class="table-header">Metamizole vs Traditional NSAIDs</div>
+                    <div class="table-row">
+                        <div class="table-cell header">Feature</div>
+                        <div class="table-cell header">Traditional NSAIDs</div>
+                        <div class="table-cell header">Metamizole</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="table-cell">Mechanism</div>
+                        <div class="table-cell">Direct COX-1/COX-2 inhibition</div>
+                        <div class="table-cell"><strong>Pro-drug</strong> metabolized to active compounds</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="table-cell">Cross-reactivity</div>
+                        <div class="table-cell">High (all COX inhibitors)</div>
+                        <div class="table-cell"><strong>Lower</strong> - often tolerated when others aren't</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="table-cell">Leukotriene Effect</div>
+                        <div class="table-cell">Direct shunting to 5-LOX</div>
+                        <div class="table-cell"><strong>Indirect/metabolite-dependent</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="lang-content" data-lang="ar">
+            <h2 class="section-title">اكتشاف حاسم</h2>
+            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: var(--shadow); margin: 2rem 0;">
+                <h3 style="color: var(--metamizole); font-size: 1.8rem; margin-bottom: 1rem;">نالجيزيك ليس مضاد التهاب غير ستيرويدي تقليدياً</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;"><strong>نالجيزيك = ميتاميزول (دايبيرون)</strong>، مشتق بيرازولون مختلف دوائياً عن الإيبوبروفين/الأسبرين.</p>
+                
+                <div class="comparison-table">
+                    <div class="table-header">الميتاميزول مقابل الآنس التقليدية</div>
+                    <div class="table-row">
+                        <div class="table-cell header">الميزة</div>
+                        <div class="table-cell header">الآنس التقليدية</div>
+                        <div class="table-cell header">الميتاميزول</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="table-cell">الآلية</div>
+                        <div class="table-cell">تثبيط مباشر لكوكس-1/كوكس-2</div>
+                        <div class="table-cell"><strong>دواء أولي</strong> يتم استقلابه لمركبات نشطة</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="table-cell">التفاعل المتبادل</div>
+                        <div class="table-cell">عالي (جميع مثبطات كوكس)</div>
+                        <div class="table-cell"><strong>أقل</strong> - غالباً يُتحمّل عندما لا يُتحمّل الآخرون</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="table-cell">تأثير اللوكوترين</div>
+                        <div class="table-cell">تحويل مباشر إلى 5-لوكس</div>
+                        <div class="table-cell"><strong>غير مباشر/يعتمد على المستقلب</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mechanisms Section -->
+    <section id="mechanisms">
+        <div class="lang-content active" data-lang="en">
+            <h2 class="section-title">The Biological Mechanisms</h2>
+            <div class="card-grid">
+                <div class="mechanism-card caffeine">
+                    <div class="card-icon">☕</div>
+                    <h3>1. Caffeine</h3>
+                    <p><strong>Adenosine Receptor Antagonist</strong></p>
+                    <ul>
+                        <li>Blocks A1 receptors → prevents adenosine-induced mast cell degranulation</li>
+                        <li>Modulates A2A receptors → enhances anti-inflammatory signaling</li>
+                        <li>Modest bronchodilation effect</li>
+                        <li>Blocks bronchoconstriction while preserving protective pathways</li>
+                    </ul>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--caffeine);"><em>Known since 1850s: "Strong black coffee" for asthma relief</em></p>
+                </div>
+
+                <div class="mechanism-card magnesium">
+                    <div class="card-icon">🥜</div>
+                    <h3>2. Magnesium (Almonds)</h3>
+                    <p><strong>Natural Mast Cell Stabilizer</strong></p>
+                    <ul>
+                        <li>Blocks L-type calcium channels → prevents mast cell degranulation</li>
+                        <li>Inhibits phospholipase C and protein kinase C</li>
+                        <li>Reduces histamine, prostaglandin D2, and leukotriene release</li>
+                        <li>Interferes with NF-κB activation</li>
+                        <li>Enhances adrenaline's bronchodilatory effects</li>
+                    </ul>
+                </div>
+
+                <div class="mechanism-card metamizole">
+                    <div class="card-icon">💊</div>
+                    <h3>3. Metamizole (Nalgesic)</h3>
+                    <p><strong>Atypical NSAID - Pro-drug</strong></p>
+                    <ul>
+                        <li>Weak COX inhibition compared to traditional NSAIDs</li>
+                        <li>Metabolite-dependent action (4-MAA)</li>
+                        <li>Different kinetic profile - delayed effects</li>
+                        <li>May avoid acute leukotriene surge</li>
+                        <li>Often tolerated by aspirin-sensitive patients</li>
+                    </ul>
+                </div>
+
+                <div class="mechanism-card exercise">
+                    <div class="card-icon">🏃</div>
+                    <h3>4. Intense Exercise</h3>
+                    <p><strong>Endogenous Catecholamine Release</strong></p>
+                    <ul>
+                        <li>4+ hours walking generates sustained adrenaline/norepinephrine</li>
+                        <li>Norepinephrine mirrors bronchial mechanics during exercise</li>
+                        <li>Exogenous norepinephrine abolishes exercise-induced asthma</li>
+                        <li>Natural bronchodilation without β2AR desensitization</li>
+                        <li>Avoids tachyphylaxis from inhaler overuse</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="lang-content" data-lang="ar">
+            <h2 class="section-title">الآليات البيولوجية</h2>
+            <div class="card-grid">
+                <div class="mechanism-card caffeine">
+                    <div class="card-icon">☕</div>
+                    <h3>١. الكافيين</h3>
+                    <p><strong>مضاد مستقبلات الأدينوزين</strong></p>
+                    <ul>
+                        <li>يحجب مستقبلات A1 ← يمنع تحلل الخلايا البدينة المُحفّز بالأدينوزين</li>
+                        <li>يُعدّل مستقبلات A2A ← يعزز الإشارة المضادة للالتهابات</li>
+                        <li>تأثير موسّع للقصبات متواضع</li>
+                        <li>يحجب التضيّق مع الحفاظ على المسارات الوقائية</li>
+                    </ul>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--caffeine);"><em>معروف منذ 1850: "القهوة السوداء القوية" لعلاج الربو</em></p>
+                </div>
+
+                <div class="mechanism-card magnesium">
+                    <div class="card-icon">🥜</div>
+                    <h3>٢. المغنيسيوم (اللوز)</h3>
+                    <p><strong>مثبّط طبيعي للخلايا البدينة</strong></p>
+                    <ul>
+                        <li>يحجب قنوات الكالسيوم من النوع L ← يمنع تحلل الخلايا البدينة</li>
+                        <li>يثبط فوسفوليباز C وبروتين كيناز C</li>
+                        <li>يقلل من الهيستامين، بروستاجلاندين D2، وإطلاق اللوكوترينات</li>
+                        <li>يعيق تنشيط NF-κB</li>
+                        <li>يعزز التأثيرات الموسّعة للأدرينالين</li>
+                    </ul>
+                </div>
+
+                <div class="mechanism-card metamizole">
+                    <div class="card-icon">💊</div>
+                    <h3>٣. الميتاميزول (نالجيزيك)</h3>
+                    <p><strong>آنس غير تقليدي - دواء أولي</strong></p>
+                    <ul>
+                        <li>تثبيط ضعيف لكوكس مقارنة بالآنس التقليدية</li>
+                        <li>عمل يعتمد على المستقلب (4-MAA)</li>
+                        <li>ملف حركي مختلف - تأثيرات مؤجلة</li>
+                        <li>قد يتجنب الارتفاع الحاد للوكوترينات</li>
+                        <li>غالباً ما يُتحمّل من مرضى حساسية الأسبرين</li>
+                    </ul>
+                </div>
+
+                <div class="mechanism-card exercise">
+                    <div class="card-icon">🏃</div>
+                    <h3>٤. التمارين المكثفة</h3>
+                    <p><strong>إفراز الكاتيكولامينات الداخلية</strong></p>
+                    <ul>
+                        <li>المشي لأكثر من 4 ساعات يُنتج أدرينالين/نورأدرينالين مستمر</li>
+                        <li>النورأدرينالين يعكس آليات القصبات الهوائية أثناء التمرين</li>
+                        <li>النورأدرينالين الخارجي يلغي الربو المُحفّز بالتمرين</li>
+                        <li>توسّع طبيعي للقصبات دون تنميط β2AR</li>
+                        <li>يتجنب التسامح مع الاستخدام المزمن للاستنشاق</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Synergy Section -->
+    <section id="synergy" style="background: rgba(30, 58, 95, 0.03); border-radius: 30px; margin: 2rem auto;">
+        <div class="lang-content active" data-lang="en">
+            <h2 class="section-title">The Synergistic Hypothesis</h2>
+            <div class="synergy-container">
+                <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem;">Click each component to see how they interact:</p>
+                
+                <div class="synergy-box" onclick="toggleSynergy(this)">
+                    <h3>☕ Caffeine (Adenosine Antagonist)</h3>
+                    <div class="synergy-content">
+                        <p>Blocks A1 receptors → prevents adenosine-induced mast cell degranulation and bronchoconstriction</p>
+                        <p>Modulates A2A receptors → may enhance anti-inflammatory signaling</p>
+                    </div>
+                </div>
+
+                <div class="synergy-box" onclick="toggleSynergy(this)">
+                    <h3>🥜 Magnesium (Mast Cell Stabilization)</h3>
+                    <div class="synergy-content">
+                        <p>Stabilizes mast cell membrane → prevents leukotriene release at the source</p>
+                        <p>Blocks Ca2+ influx → prevents smooth muscle contraction</p>
+                        <p>Enhances adrenaline's bronchodilatory effects</p>
+                    </div>
+                </div>
+
+                <div class="synergy-box" onclick="toggleSynergy(this)">
+                    <h3>💊 Metamizole (Atypical NSAID)</h3>
+                    <div class="synergy-content">
+                        <p>Weak COX inhibition compared to traditional NSAIDs</p>
+                        <p>Metabolite-dependent action → different kinetic profile</p>
+                        <p>May not cause the same leukotriene "shunting" in this specific patient (individual enzymatic variation)</p>
+                    </div>
+                </div>
+
+                <div class="synergy-box" onclick="toggleSynergy(this)">
+                    <h3>🏃 Intense Exercise (4+ hours walking)</h3>
+                    <div class="synergy-content">
+                        <p>Generates endogenous adrenaline/norepinephrine</p>
+                        <p>High-intensity → sustained catecholamine release</p>
+                        <p>Natural bronchodilation without β2AR desensitization</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 3rem;">
+                <h3>Why This Defies Standard Teaching</h3>
+                <p>This isn't a rejection of the leukotriene hypothesis—it's an <strong>alternative pathway modulation</strong> that bypasses the COX-leukotriene shunt through adenosine receptor and mast cell membrane stabilization.</p>
+            </div>
+        </div>
+        <div class="lang-content" data-lang="ar">
+            <h2 class="section-title">الفرضية التآزرية</h2>
+            <div class="synergy-container">
+                <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem;">انقر على كل مكون لرؤية كيفية تفاعله:</p>
+                
+                <div class="synergy-box" onclick="toggleSynergy(this)">
+                    <h3>☕ الكافيين (مضاد الأدينوزين)</h3>
+                    <div class="synergy-content">
+                        <p>يحجب مستقبلات A1 ← يمنع تحلل الخلايا البدينة المُحفّز بالأدينوزين وتضيّق القصبات</p>
+                        <p>يُعدّل مستقبلات A2A ← قد يعزز الإشارة المضادة للالتهابات</p>
+                    </div>
+                </div>
+
+                <div class="synergy-box" onclick="toggleSynergy(this)">
+                    <h3>🥜 المغنيسيوم (تثبيت الخلايا البدينة)</h3>
+                    <div class="synergy-content">
+                        <p>يُثبّت غشاء الخلية البدينة ← يمنع إطلاق اللوكوترينات عند المصدر</p>
+                        <p>يحجب دخول Ca2+ ← يمنع انقباض العضلات الملساء</p>
+                        <p>يعزز التأثيرات الموسّعة للأدرينالين</p>
+                    </div>
+                </div>
+
+                <div class="synergy-box" onclick="toggleSynergy(this)">
+                    <h3>💊 الميتاميزول (آنس غير تقليدي)</h3>
+                    <div class="synergy-content">
+                        <p>تثبيط ضعيف لكوكس مقارنة بالآنس التقليدية</p>
+                        <p>عمل يعتمد على المستقلب ← ملف حركي مختلف</p>
+                        <p>قد لا يسبب نفس "التحويل" للوكوترين في هذا المريض المحدد (تفاوت إنزيمي فردي)</p>
+                    </div>
+                </div>
+
+                <div class="synergy-box" onclick="toggleSynergy(this)">
+                    <h3>🏃 التمارين المكثفة (المشي لأكثر من 4 ساعات)</h3>
+                    <div class="synergy-content">
+                        <p>يُنتج أدرينالين/نورأدرينالين داخلياً</p>
+                        <p>شدة عالية ← إفراز مستمر للكاتيكولامينات</p>
+                        <p>توسّع طبيعي للقصبات دون تنميط β2AR</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 3rem;">
+                <h3>سبب تحدّي هذا للتعليم القياسي</h3>
+                <p>هذا ليس رفضاً لفرضية اللوكوترين—إنه <strong>تعديل المسار البديل</strong> الذي يتجاوز تحويل كوكس-اللوكوترين عبر تثبيط مستقبلات الأدينوزين وغشاء الخلية البدينة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section id="conclusion">
+        <div class="lang-content active" data-lang="en">
+            <div class="conclusion">
+                <h2>Conclusion</h2>
+                <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+                    This case illustrates <strong>precision medicine before genomics</strong>: a patient who discovered a personalized combination that modulates the adenosine-leukotriene-mast cell axis through multiple synergistic mechanisms.
+                </p>
+                <div style="margin-top: 2rem; padding: 2rem; background: rgba(255,255,255,0.2); border-radius: 15px;">
+                    <h3 style="margin-bottom: 1rem;">The Biological Plausibility is Strong:</h3>
+                    <ul style="list-style: none; text-align: left; max-width: 600px; margin: 0 auto;">
+                        <li>✓ Caffeine's adenosine antagonism is well-documented for asthma</li>
+                        <li>✓ Magnesium's mast cell stabilization is established</li>
+                        <li>✓ Metamizole's atypical pharmacology distinguishes it from traditional NSAIDs</li>
+                        <li>✓ Endogenous catecholamines from sustained exercise can abolish exercise-induced asthma</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 2rem; font-style: italic;">
+                    This warrants formal study as a non-pharmacological + low-dose pharmacological approach to exercise-induced asthma.
+                </p>
+            </div>
+        </div>
+        <div class="lang-content" data-lang="ar">
+            <div class="conclusion">
+                <h2>الخلاصة</h2>
+                <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+                    توضح هذه الحالة <strong>الطب الدقيق قبل الجينوميات</strong>: مريض اكتشف مزيجاً شخصياً يُعدّل محور الأدينوزين-اللوكوترين-الخلية البدينة عبر آليات تآزرية متعددة.
+                </p>
+                <div style="margin-top: 2rem; padding: 2rem; background: rgba(255,255,255,0.2); border-radius: 15px;">
+                    <h3 style="margin-bottom: 1rem;">الجدارة البيولوجية قوية:</h3>
+                    <ul style="list-style: none; text-align: right; max-width: 600px; margin: 0 auto;">
+                        <li>✓ تثبيط الأدينوزين بالكافيين موثّق جيداً للربو</li>
+                        <li>✓ تثبيت الخلايا البدينة بالمغنيسيوم مُثبت</li>
+                        <li>✓ علم الأدوية غير النمطي للميتاميزول يُميّزه عن الآنس التقليدية</li>
+                        <li>✓ الكاتيكولامينات الداخلية من التمارين المستمرة يمكن أن تلغي الربو المُحفّز بالتمرين</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 2rem; font-style: italic;">
+                    يستحق هذا دراسة رسمية كنهج غير دوائي + دوائي منخفض الجرعة للربو المُحفّز بالتمرين.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="lang-content active" data-lang="en">
+            <h3>References</h3>
+            <div class="references">
+                <p>[16], [19] NSAID mechanisms in asthma - COX-1 inhibition and leukotriene pathway</p>
+                <p>[28], [45] Magnesium mast cell stabilization mechanisms</p>
+                <p>[30], [32] Caffeine adenosine receptor antagonism in asthma</p>
+                <p>[41], [43] Metamizole pharmacology as pro-drug</p>
+                <p>[49] Exercise-induced asthma and catecholamine mechanisms</p>
+                <p>[47], [48] Metamizole tolerability in aspirin-sensitive patients</p>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.8;">Case Study: 38-year-old male, 15-year self-management protocol</p>
+        </div>
+        <div class="lang-content" data-lang="ar">
+            <h3>المراجع</h3>
+            <div class="references">
+                <p>[16]، [19] آليات الآنس في الربو - تثبيط كوكس-1 ومسار اللوكوترين</p>
+                <p>[28]، [45] آليات تثبيط المغنيسيوم للخلايا البدينة</p>
+                <p>[30]، [32] تثبيط الكافيين لمستقبلات الأدينوزين في الربو</p>
+                <p>[41]، [43] علم الأدوية للميتاميزول كدواء أولي</p>
+                <p>[49] الربو المُحفّز بالتمرين وآليات الكاتيكولامينات</p>
+                <p>[47]، [48] تحمّل الميتاميزول لدى مرضى حساسية الأسبرين</p>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.8;">دراسة حالة: ذكر 38 عاماً، بروتوكول علاج ذاتي لمدة 15 عاماً</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language Switching
+        function switchLang(lang) {
+            // Update buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update body direction
+            if (lang === 'ar') {
+                document.body.classList.add('arabic');
+                document.body.setAttribute('dir', 'rtl');
+            } else {
+                document.body.classList.remove('arabic');
+                document.body.setAttribute('dir', 'ltr');
+            }
+            
+            // Update content
+            document.querySelectorAll('.lang-content').forEach(content => {
+                content.classList.remove('active');
+                if (content.getAttribute('data-lang') === lang) {
+                    content.classList.add('active');
+                }
+            });
+            
+            // Update nav dots position
+            updateNavDots();
+        }
+
+        // Smooth Scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Toggle Synergy Boxes
+        function toggleSynergy(element) {
+            // Close all others
+            document.querySelectorAll('.synergy-box').forEach(box => {
+                if (box !== element) {
+                    box.classList.remove('active');
+                }
+            });
+            // Toggle clicked
+            element.classList.toggle('active');
+        }
+
+        // Navigation Dots Update
+        function updateNavDots() {
+            const sections = ['hero', 'standard', 'discovery', 'mechanisms', 'synergy', 'conclusion'];
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach((section, index) => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const offsetTop = element.offsetTop;
+                    const offsetHeight = element.offsetHeight;
+                    
+                    if (scrollPos >= offsetTop && scrollPos < offsetTop + offsetHeight) {
+                        document.querySelectorAll('.nav-dot').forEach((dot, dotIndex) => {
+                            dot.classList.toggle('active', dotIndex === index);
+                        });
+                    }
+                }
+            });
+        }
+
+        // Scroll Event Listener
+        window.addEventListener('scroll', updateNavDots);
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.mechanism-card, .synergy-box, .highlight-box').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Initialize
+        updateNavDots();
+    </script>
+</body>
+</html>
